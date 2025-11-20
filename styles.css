@@ -1,0 +1,161 @@
+:root{
+  --bg:#0f1724;                 /* page background */
+  --card:#0b1220cc;             /* glass card */
+  --muted:#98a0b3;             
+  --accent:#5eead4;             /* teal accent */
+  --accent-2:#7c3aed;           /* purple accent */
+  --danger:#ff6b6b;
+  --success:#22c55e;
+  --input-bg:rgba(255,255,255,0.04);
+  --glass-border:rgba(255,255,255,0.06);
+  --glass-shadow: 0 8px 30px rgba(2,6,23,0.6);
+  --radius:14px;
+  --transition:200ms cubic-bezier(.2,.9,.2,1);
+  --max-width:720px;
+  font-size:16px;
+  color-scheme: dark;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:
+    radial-gradient(800px 400px at 10% 10%, rgba(124,58,237,0.12), transparent 6%),
+    radial-gradient(700px 350px at 90% 90%, rgba(94,234,212,0.08), transparent 8%),
+    var(--bg);
+  color:#e6eef8;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding:40px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* Card */
+.container{
+  width:100%;
+  max-width:var(--max-width);
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:var(--radius);
+  padding:28px;
+  box-shadow:var(--glass-shadow);
+  border:1px solid var(--glass-border);
+  backdrop-filter: blur(8px) saturate(120%);
+  overflow:hidden;
+}
+
+/* Header */
+h1{
+  margin:0 0 10px 0;
+  font-size:1.6rem;
+  letter-spacing:-0.2px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+h1::before{
+  content:"";
+  width:44px;height:44px;border-radius:10px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  box-shadow:0 6px 18px rgba(124,58,237,0.18), inset 0 -6px 18px rgba(0,0,0,0.15);
+}
+
+/* small description area */
+.alert{
+  padding:12px 14px;border-radius:10px;margin:12px 0;display:flex;align-items:center;gap:10px;
+  font-size:0.95rem;
+}
+.alert.hidden{display:none}
+.alert.success{background:linear-gradient(90deg, rgba(34,197,94,0.08), rgba(34,197,94,0.02)); border:1px solid rgba(34,197,94,0.14); color:var(--success)}
+.alert.error{background:linear-gradient(90deg, rgba(255,107,107,0.06), rgba(255,107,107,0.01)); border:1px solid rgba(255,107,107,0.12); color:var(--danger)}
+
+/* Form layout */
+form#regForm{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+form#regForm .full{grid-column:1/-1} /* for full width rows */
+
+.row{display:flex;flex-direction:column}
+label{font-weight:600;color:rgba(230,238,248,0.88);margin-bottom:8px;font-size:0.95rem}
+input[type="text"],input[type="password"],input[type="email"],input[type="number"],select{
+  background:var(--input-bg);
+  color:#e9f2ff;
+  border:1px solid rgba(255,255,255,0.04);
+  padding:10px 12px;border-radius:10px;font-size:0.95rem;
+  transition:box-shadow var(--transition), border-color var(--transition), transform var(--transition);
+  outline:none;
+  box-shadow: inset 0 -6px 12px rgba(255,255,255,0.01);
+}
+input::placeholder{color:rgba(255,255,255,0.18)}
+input:focus, select:focus{
+  border-color: rgba(124,58,237,0.9);
+  box-shadow:0 6px 24px rgba(124,58,237,0.06), 0 0 0 6px rgba(124,58,237,0.04);
+  transform:translateY(-1px);
+}
+
+/* Single-column fields */
+#firstName,#lastName,#email,#phone,#age,#password,#confirmPassword{width:100%}
+
+/* Gender group */
+.gender-group{display:flex;gap:12px;align-items:center}
+.gender-group label{font-weight:500;color:var(--muted);font-size:0.95rem}
+.gender-group input{accent-color:var(--accent)}
+
+/* Terms */
+.terms{display:flex;gap:10px;align-items:center;cursor:pointer;color:var(--muted);font-size:0.95rem}
+.terms input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
+
+/* Errors */
+.error{color:var(--danger);font-size:0.85rem;margin-top:6px;min-height:1.1em}
+input.invalid, select.invalid{border-color:var(--danger);box-shadow:0 8px 18px rgba(255,107,107,0.06)}
+
+/* Password strength meter */
+meter{
+  width:100%;height:10px;border-radius:8px;appearance:none;margin-top:8px;
+  background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  border:1px solid rgba(255,255,255,0.03);
+}
+meter::-webkit-meter-bar{background:transparent;border-radius:8px}
+meter::-webkit-meter-optimum-value{background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:8px}
+#strengthText{display:block;margin-top:6px;font-size:0.88rem;color:var(--muted)}
+
+/* Submit button (full row) */
+.row.button-row{grid-column:1/-1;display:flex;justify-content:flex-end}
+button#submitBtn{
+  padding:12px 18px;border-radius:10px;border:none;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  color:#062226;font-weight:700;font-size:1rem;cursor:pointer;
+  box-shadow:0 12px 30px rgba(92,234,210,0.08), inset 0 -6px 18px rgba(0,0,0,0.08);
+  transition:transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+}
+button#submitBtn:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(92,234,210,0.12)}
+button#submitBtn:active{transform:translateY(-1px)}
+button#submitBtn:disabled{
+  opacity:0.5;cursor:not-allowed;transform:none;box-shadow:none;
+}
+
+/* Responsive: make single column on small screens */
+@media (max-width:720px){
+  :root{font-size:15px}
+  form#regForm{grid-template-columns:1fr;gap:12px}
+  .row.button-row{justify-content:center}
+  h1{font-size:1.3rem}
+}
+
+/* Tiny helpful animations */
+input, select, button{transition: box-shadow var(--transition), transform var(--transition), border-color var(--transition)}
+label{transition: color var(--transition)}
+
+/* Utility classes for full-width elements when needed in HTML */
+.full-width{grid-column:1/-1}
+
+/* Fancy focus outline for accessibility on keyboard nav */
+:focus-visible{
+  outline:3px solid rgba(124,58,237,0.14);
+  outline-offset:3px;
+  border-radius:8px;
+}
+
+/* Small footer note (if you add) */
+.form-note{font-size:0.9rem;color:var(--muted);margin-top:8px}

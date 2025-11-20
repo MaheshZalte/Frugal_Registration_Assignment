@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Registration</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Registration Form</h1>
+    <div id="alert" class="alert hidden"></div>
+
+    <form id="regForm" novalidate>
+      <div class="row">
+        <label>First Name *</label>
+        <input id="firstName" name="firstName" required />
+        <small class="error" id="errFirstName"></small>
+      </div>
+
+      <div class="row">
+        <label>Last Name *</label>
+        <input id="lastName" name="lastName" required />
+        <small class="error" id="errLastName"></small>
+      </div>
+
+      <div class="row">
+        <label>Email *</label>
+        <input id="email" type="email" name="email" required />
+        <small class="error" id="errEmail"></small>
+      </div>
+
+      <div class="row">
+        <label>Phone Number *</label>
+        <input id="phone" name="phone" placeholder="+91XXXXXXXXXX" required />
+        <small class="error" id="errPhone"></small>
+      </div>
+
+      <div class="row">
+        <label>Age</label>
+        <input id="age" name="age" type="number" min="1" max="150" />
+      </div>
+
+      <div class="row">
+        <label>Gender *</label>
+        <div class="gender-group">
+          <label><input type="radio" name="gender" value="Male" required /> Male</label>
+          <label><input type="radio" name="gender" value="Female" /> Female</label>
+          <label><input type="radio" name="gender" value="Other" /> Other</label>
+        </div>
+        <small class="error" id="errGender"></small>
+      </div>
+
+      <div class="row">
+        <label>Country *</label>
+        <select id="country" required>
+          <option value="">Select Country</option>
+          <option value="India">India</option>
+          <option value="USA">USA</option>
+          <option value="Other">Other</option>
+        </select>
+        <small class="error" id="errCountry"></small>
+      </div>
+
+      <div class="row">
+        <label>State *</label>
+        <select id="state" required>
+          <option value="">Select State</option>
+        </select>
+        <small class="error" id="errState"></small>
+      </div>
+
+      <div class="row">
+        <label>City *</label>
+        <select id="city" required>
+          <option value="">Select City</option>
+        </select>
+        <small class="error" id="errCity"></small>
+      </div>
+
+      <div class="row">
+        <label>Password *</label>
+        <input id="password" type="password" required />
+        <meter id="strengthMeter" min="0" max="4" value="0"></meter>
+        <small id="strengthText"></small>
+        <small class="error" id="errPassword"></small>
+      </div>
+
+      <div class="row">
+        <label>Confirm Password *</label>
+        <input id="confirmPassword" type="password" required />
+        <small class="error" id="errConfirmPassword"></small>
+      </div>
+
+      <div class="row">
+        <label class="terms"><input id="terms" type="checkbox" /> I accept Terms & Conditions *</label>
+        <small class="error" id="errTerms"></small>
+      </div>
+
+      <div class="row">
+        <button id="submitBtn" type="submit" disabled>Submit</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
